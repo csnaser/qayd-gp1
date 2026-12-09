@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+mock_tools/data/outbox.jsonl
+mock_tools/data/Output/*
+!mock_tools/data/Output/.gitkeep

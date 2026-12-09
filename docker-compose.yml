@@ -1,0 +1,16 @@
+# GP1 baseline: sandbox + mock tools, UNPROTECTED path (agent calls tools directly).
+# The gateway (GP2) will be added between them and the direct path will be closed.
+services:
+  mock-tools:
+    build: ./mock_tools
+    networks: [tools_net]
+    # no "ports": not reachable from the host
+  agent-sandbox:
+    build: ./agent_sandbox
+    environment:
+      TOOLS_URL: http://mock-tools:9000
+    depends_on: [mock-tools]
+    networks: [tools_net]
+networks:
+  tools_net:
+    internal: true   # no internet from these containers
